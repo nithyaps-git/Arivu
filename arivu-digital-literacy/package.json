@@ -1,0 +1,25 @@
+{
+  "name": "arivu-digital-literacy",
+  "version": "2.0.0",
+  "description": "ARIVU – Digital Confidence for Every Generation: Full-stack interactive smartphone literacy platform for senior citizens.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/api.test.js"
+  },
+  "keywords": [
+    "digital-literacy",
+    "senior-citizens",
+    "arivu",
+    "accessibility",
+    "education"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

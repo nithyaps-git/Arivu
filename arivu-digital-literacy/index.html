@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arivu (ಅರಿವು) — Digital Confidence for Every Generation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Translation modules -->
+  <script defer src="js/i18n/en.js"></script>
+  <script defer src="js/i18n/hi.js"></script>
+  <script defer src="js/i18n/kn.js"></script>
+  <script defer src="js/i18n/te.js"></script>
+  <script defer src="js/i18n/sa.js"></script>
+  <script defer src="js/i18n/index.js"></script>
+  <!-- Core modules -->
+  <script defer src="js/api.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/speech.js"></script>
+  <script defer src="js/data/lessons.js"></script>
+  <script defer src="js/data/quiz.js"></script>
+  <script defer src="js/data/scam.js"></script>
+  <script defer src="js/phone-sim.js"></script>
+  <script defer src="js/admin.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip-link">Skip to main content</a>
+
+  <!-- Global Live Region for Screen Readers -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Persistent Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <button type="button" class="brand-button" id="brand-home-btn" aria-label="Arivu Home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="48" height="48" rx="14" fill="#0F5257"/>
+              <path d="M24 10C17.5 10 13 14.5 13 20.5C13 24.4 15.1 27.6 18.2 29.6V33.5C18.2 34.6 19.1 35.5 20.2 35.5H27.8C28.9 35.5 29.8 34.6 29.8 33.5V29.6C32.9 27.6 35 24.4 35 20.5C35 14.5 30.5 10 24 10Z" fill="#FAF7F0"/>
+              <path d="M20 38.5H28" stroke="#F4D35E" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="24" cy="20" r="4" fill="#2D6A4F"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title" data-i18n="app.brandTitle">Arivu (ಅರಿವು)</span>
+            <span class="brand-subtitle" data-i18n="app.brandSubtitle">Digital Confidence for Every Generation</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Language & Accessibility Toolbar -->
+      <div class="header-controls" role="region" aria-label="Language and Accessibility Settings" data-i18n-aria="a11y.toolbarLabel">
+        <div class="control-group language-control">
+          <label for="language-select" class="control-label" data-i18n="header.languageLabel">Language</label>
+          <select id="language-select" class="select-input" aria-label="Choose language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="sa">संस्कृतम् (Sanskrit)</option>
+          </select>
+        </div>
+
+        <div class="control-group a11y-buttons">
+          <button type="button" class="btn btn-outline btn-compact" id="btn-text-decrease" aria-label="Decrease text size">
+            <span aria-hidden="true">A-</span>
+            <span class="btn-subtext" data-i18n="a11y.smaller">Smaller</span>
+          </button>
+          <span class="text-size-badge" id="text-size-indicator" aria-live="polite">100%</span>
+          <button type="button" class="btn btn-outline btn-compact" id="btn-text-increase" aria-label="Increase text size">
+            <span aria-hidden="true">A+</span>
+            <span class="btn-subtext" data-i18n="a11y.larger">Larger</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-compact" id="btn-contrast-toggle" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+            <span data-i18n="a11y.highContrast">High Contrast</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-compact" id="btn-motion-toggle" aria-pressed="false">
+            <span aria-hidden="true">⏸</span>
+            <span data-i18n="a11y.reduceMotion">Reduce Motion</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation for Learners -->
+    <nav class="main-nav hidden" id="main-nav" aria-label="Primary Navigation">
+      <div class="container nav-inner">
+        <ul class="nav-list" id="user-nav-list">
+          <li>
+            <button type="button" class="nav-btn" data-nav="dashboard" id="nav-dashboard">
+              <span aria-hidden="true">🏠</span>
+              <span data-i18n="nav.home">Home</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="quiz" id="nav-quiz">
+              <span aria-hidden="true">❓</span>
+              <span data-i18n="nav.quiz">Quiz</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="scam" id="nav-scam">
+              <span aria-hidden="true">🛡️</span>
+              <span data-i18n="nav.scam">Spot the Scam</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="feedback" id="nav-feedback">
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="nav.feedback">Feedback</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="help" id="nav-help">
+              <span aria-hidden="true">📖</span>
+              <span data-i18n="nav.help">Help</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Admin Navigation (Shown only to signed-in admins) -->
+        <ul class="nav-list hidden" id="admin-nav-list">
+          <li>
+            <button type="button" class="nav-btn" data-nav="admin" id="nav-admin">
+              <span aria-hidden="true">📊</span>
+              <span data-i18n="admin.navTitle">Admin Dashboard</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-user-actions">
+          <span class="user-pill" id="header-user-pill"></span>
+          <button type="button" class="btn btn-secondary btn-compact" id="btn-logout" data-i18n="nav.logout">Log Out</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <div class="container">
+
+      <!-- Global Alert Banner -->
+      <div id="global-banner" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- ==================== VIEW 1: LOGIN & REGISTRATION ==================== -->
+      <section id="view-login" class="view-section" aria-labelledby="login-heading">
+        <div class="login-grid">
+          <div class="card login-hero-card">
+            <div class="welcome-illustration" aria-hidden="true">
+              <svg viewBox="0 0 320 190" width="320" height="190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="304" height="174" rx="24" fill="#EAF4F0"/>
+                <circle cx="95" cy="82" r="34" fill="#0F5257"/>
+                <circle cx="95" cy="72" r="14" fill="#FAF7F0"/>
+                <path d="M71 110C71 97 82 90 95 90C108 90 119 97 119 110" fill="#FAF7F0"/>
+                <rect x="155" y="38" width="110" height="114" rx="18" fill="#FFFFFF" stroke="#0F5257" stroke-width="4"/>
+                <rect x="172" y="56" width="76" height="16" rx="8" fill="#2D6A4F"/>
+                <rect x="172" y="84" width="34" height="28" rx="8" fill="#D8EFE6" stroke="#2D6A4F" stroke-width="2"/>
+                <rect x="214" y="84" width="34" height="28" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+                <rect x="172" y="122" width="76" height="18" rx="9" fill="#0F5257"/>
+                <circle cx="255" cy="44" r="16" fill="#F4D35E"/>
+                <path d="M249 44L253 48L262 39" stroke="#0F5257" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h1 id="login-heading" class="page-title" data-i18n="login.title">Welcome to Arivu (ಅರಿವು)</h1>
+            <p class="lead-text" data-i18n="login.subtitle">A calm, safe platform to practise smartphones, calls, messages, internet searching, UPI safety, and scam recognition step by step.</p>
+
+            <div class="info-box info-box-calm">
+              <p><strong data-i18n="login.friendlyPromiseTitle">Safe Practice Promise:</strong> <span data-i18n="login.friendlyPromiseBody">All smartphone activities here are safe simulations. No real money, banking credentials, or real messages are ever sent.</span></p>
+            </div>
+
+            <ul class="login-feature-list">
+              <li data-i18n="login.feature1">Interactive phone screens based on real smartphone screens</li>
+              <li data-i18n="login.feature2">Step-by-step guidance in English, Kannada, and Hindi</li>
+              <li data-i18n="login.feature3">Voice read-aloud speaker buttons on instructions</li>
+              <li data-i18n="login.feature4">Your progress saves automatically to your account</li>
+            </ul>
+          </div>
+
+          <div class="card login-form-card">
+            <!-- Auth Portal Tabs: User Login | Register | Admin Login -->
+            <div class="auth-tabs" role="tablist" aria-label="Account Access Options">
+              <button type="button" class="auth-tab active" role="tab" aria-selected="true" id="tab-user-login" data-auth-tab="user-login" data-i18n="auth.tabUserLogin">Learner Login</button>
+              <button type="button" class="auth-tab" role="tab" aria-selected="false" id="tab-user-register" data-auth-tab="user-register" data-i18n="auth.tabRegister">New Learner</button>
+              <button type="button" class="auth-tab" role="tab" aria-selected="false" id="tab-admin-login" data-auth-tab="admin-login" data-i18n="auth.tabAdminLogin">Admin Login</button>
+            </div>
+
+            <!-- Panel 1: User Login -->
+            <form id="form-user-login" class="auth-panel" novalidate>
+              <h2 class="section-title" data-i18n="auth.userLoginTitle">Learner Sign In</h2>
+              <p class="helper-text" data-i18n="auth.userLoginDesc">Sign in with your email and password to continue your saved lessons.</p>
+
+              <div class="form-group">
+                <label for="user-login-email" class="form-label" data-i18n="auth.emailLabel">Email Address</label>
+                <input type="email" id="user-login-email" class="text-input" autocomplete="email" data-i18n-placeholder="auth.emailPlaceholder" placeholder="e.g. lakshmi@example.com">
+              </div>
+
+              <div class="form-group">
+                <label for="user-login-password" class="form-label" data-i18n="auth.passwordLabel">Password</label>
+                <input type="password" id="user-login-password" class="text-input" autocomplete="current-password" data-i18n-placeholder="auth.passwordPlaceholder" placeholder="Enter your password">
+              </div>
+
+              <div id="user-login-error" class="alert-banner alert-error hidden" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary btn-large btn-full" id="btn-user-login-submit">
+                <span aria-hidden="true">→</span>
+                <span data-i18n="auth.signInBtn">Sign In to My Lessons</span>
+              </button>
+
+              <p class="auth-switch-hint">
+                <span data-i18n="auth.noAccountYet">New to Arivu?</span>
+                <button type="button" class="link-btn" data-switch-tab="user-register" data-i18n="auth.createAccountLink">Create a free learner account</button>
+              </p>
+            </form>
+
+            <!-- Panel 2: User Registration -->
+            <form id="form-user-register" class="auth-panel hidden" novalidate>
+              <h2 class="section-title" data-i18n="auth.registerTitle">Create Learner Account</h2>
+              <p class="helper-text" data-i18n="auth.registerDesc">Register once so your lesson progress and certificates are saved securely.</p>
+
+              <div class="form-group">
+                <label for="register-name" class="form-label" data-i18n="auth.nameLabel">Full Name</label>
+                <input type="text" id="register-name" class="text-input" autocomplete="name" maxlength="60" data-i18n-placeholder="auth.namePlaceholder" placeholder="e.g. Lakshmi Devi">
+              </div>
+
+              <div class="form-group">
+                <label for="register-email" class="form-label" data-i18n="auth.emailLabel">Email Address</label>
+                <input type="email" id="register-email" class="text-input" autocomplete="email" data-i18n-placeholder="auth.emailPlaceholder" placeholder="e.g. lakshmi@example.com">
+              </div>
+
+              <div class="form-group">
+                <label for="register-password" class="form-label" data-i18n="auth.createPasswordLabel">Create Password (at least 6 characters)</label>
+                <input type="password" id="register-password" class="text-input" autocomplete="new-password" data-i18n-placeholder="auth.newPasswordPlaceholder" placeholder="At least 6 letters or numbers">
+              </div>
+
+              <div class="form-group">
+                <label for="register-confirm" class="form-label" data-i18n="auth.confirmPasswordLabel">Confirm Password</label>
+                <input type="password" id="register-confirm" class="text-input" autocomplete="new-password" data-i18n-placeholder="auth.confirmPlaceholder" placeholder="Re-enter your password">
+              </div>
+
+              <div id="user-register-error" class="alert-banner alert-error hidden" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary btn-large btn-full" id="btn-user-register-submit">
+                <span aria-hidden="true">✔</span>
+                <span data-i18n="auth.registerBtn">Create Account &amp; Start Learning</span>
+              </button>
+            </form>
+
+            <!-- Panel 3: Admin Login -->
+            <form id="form-admin-login" class="auth-panel hidden" novalidate>
+              <h2 class="section-title" data-i18n="auth.adminLoginTitle">Administrator Sign In</h2>
+              <div class="info-box info-box-calm">
+                <p data-i18n="auth.adminNotice">Restricted portal for ARIVU coordinators and administrators to monitor learner progress. Regular learner accounts cannot open admin pages.</p>
+              </div>
+
+              <div class="form-group" style="margin-top: 14px;">
+                <label for="admin-login-email" class="form-label" data-i18n="auth.adminEmailLabel">Administrator Email</label>
+                <input type="email" id="admin-login-email" class="text-input" autocomplete="username" placeholder="admin@arivu.org">
+              </div>
+
+              <div class="form-group">
+                <label for="admin-login-password" class="form-label" data-i18n="auth.passwordLabel">Password</label>
+                <input type="password" id="admin-login-password" class="text-input" autocomplete="current-password" data-i18n-placeholder="auth.passwordPlaceholder" placeholder="Enter administrator password">
+              </div>
+
+              <div id="admin-login-error" class="alert-banner alert-error hidden" role="alert"></div>
+
+              <button type="submit" class="btn btn-secondary btn-large btn-full" id="btn-admin-login-submit">
+                <span aria-hidden="true">🔐</span>
+                <span data-i18n="auth.adminSignInBtn">Sign In to Admin Dashboard</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: LEARNER HOME DASHBOARD ==================== -->
+      <section id="view-dashboard" class="view-section hidden" aria-labelledby="dashboard-heading">
+        <!-- First-time visitor hint -->
+        <div id="first-visit-hint" class="card hint-card hidden" role="region" aria-labelledby="hint-title">
+          <div class="hint-content">
+            <div>
+              <h2 id="hint-title" class="card-title" data-i18n="dashboard.firstHintTitle">New to Arivu? Here is a quick tip</h2>
+              <p data-i18n="dashboard.firstHintBody">Start with Lesson 1, or tap the speaker button inside any lesson to listen to instructions. You can switch languages or make text larger at the top anytime.</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="btn-dismiss-hint" data-i18n="dashboard.dismissHint">Got It</button>
+          </div>
+        </div>
+
+        <!-- Welcome & Progress Summary -->
+        <div class="dashboard-top-grid">
+          <div class="card welcome-card">
+            <div class="welcome-header">
+              <div>
+                <h1 id="dashboard-heading" class="page-title">Welcome!</h1>
+                <p class="lead-text" data-i18n="dashboard.howToUse">Practise real-looking smartphone screens step by step. Your progress saves automatically to your account.</p>
+              </div>
+            </div>
+
+            <div class="dashboard-primary-actions">
+              <button type="button" class="btn btn-primary btn-large" id="btn-start-continue-learning">
+                <span aria-hidden="true">▶</span>
+                <span id="start-continue-label">Start Learning</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-large" id="btn-dashboard-help">
+                <span aria-hidden="true">📖</span>
+                <span data-i18n="dashboard.howToUseBtn">How to Use Arivu</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card progress-card" aria-labelledby="progress-heading">
+            <div class="progress-top">
+              <h2 id="progress-heading" class="section-title" data-i18n="dashboard.progressTitle">Your Learning Progress</h2>
+              <span class="progress-fraction" id="progress-fraction-text">0% (0 of 6 completed)</span>
+            </div>
+            <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dashboard-progress-bar">
+              <div class="progress-bar-fill" id="dashboard-progress-fill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-stats-mini" id="dashboard-progress-counts"></div>
+            <p class="helper-text" id="dashboard-quiz-summary"></p>
+            <div class="progress-actions">
+              <button type="button" class="btn btn-danger-outline" id="btn-reset-progress-open" data-i18n="dashboard.resetProgress">Reset Progress</button>
+            </div>
+
+            <!-- Reset Confirmation Inline Box -->
+            <div id="reset-confirm-box" class="confirm-box hidden" role="alertdialog" aria-labelledby="reset-confirm-title">
+              <p id="reset-confirm-title"><strong data-i18n="dashboard.resetConfirmTitle">Are you sure you want to reset your completed lessons?</strong></p>
+              <p class="helper-text" data-i18n="dashboard.resetConfirmBody">This resets your saved lessons and quiz history in your account. Language and text-size settings stay saved.</p>
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-danger" id="btn-reset-confirm-yes" data-i18n="dashboard.resetYes">Yes, Reset Progress</button>
+                <button type="button" class="btn btn-outline" id="btn-reset-confirm-no" data-i18n="dashboard.resetNo">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievement Certificate Banner (Shown when all 6 lessons are complete) -->
+        <div id="dashboard-certificate-banner" class="card certificate-card hidden" role="region" aria-labelledby="cert-title">
+          <div class="certificate-inner">
+            <div class="certificate-seal" aria-hidden="true">🏆</div>
+            <div>
+              <span class="badge badge-success" data-i18n="certificate.badge">Certificate Earned</span>
+              <h2 id="cert-title" class="section-title" data-i18n="certificate.title">Congratulations! You Completed All 6 ARIVU Lessons</h2>
+              <p id="cert-recipient-line" class="lead-text"></p>
+              <p class="helper-text" data-i18n="certificate.subtitle">You can now operate a smartphone, make calls, send messages, search Chrome safely, check UPI payments safely, and spot online scams independently.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Six Lesson Cards -->
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="dashboard.lessonsHeading">Six Interactive Smartphone Lessons</h2>
+          <p class="helper-text" data-i18n="dashboard.lessonsSubheading">Each lesson lets you practise directly on realistic smartphone screens. Complete all steps to earn your lesson badge.</p>
+        </div>
+        <div class="lessons-grid" id="lessons-grid"></div>
+
+        <!-- Practice & Support Cards -->
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="dashboard.practiceHeading">Practice &amp; Support</h2>
+        </div>
+        <div class="activities-grid">
+          <article class="card activity-card">
+            <div class="activity-icon" aria-hidden="true">❓</div>
+            <h3 class="card-title" data-i18n="dashboard.quizCardTitle">Practice Quiz</h3>
+            <p data-i18n="dashboard.quizCardDesc">Answer friendly questions to check what you learned.</p>
+            <button type="button" class="btn btn-primary" data-nav="quiz" data-i18n="dashboard.quizCardBtn">Open Quiz</button>
+          </article>
+
+          <article class="card activity-card">
+            <div class="activity-icon" aria-hidden="true">🛡️</div>
+            <h3 class="card-title" data-i18n="dashboard.scamCardTitle">Spot the Scam</h3>
+            <p data-i18n="dashboard.scamCardDesc">Practise telling real messages apart from suspicious scam messages.</p>
+            <button type="button" class="btn btn-primary" data-nav="scam" data-i18n="dashboard.scamCardBtn">Try Spot the Scam</button>
+          </article>
+
+          <article class="card activity-card">
+            <div class="activity-icon" aria-hidden="true">💬</div>
+            <h3 class="card-title" data-i18n="dashboard.feedbackCardTitle">Share Feedback</h3>
+            <p data-i18n="dashboard.feedbackCardDesc">Tell us if the lessons felt easy, just right, or difficult.</p>
+            <button type="button" class="btn btn-secondary" data-nav="feedback" data-i18n="dashboard.feedbackCardBtn">Give Feedback</button>
+          </article>
+
+          <article class="card activity-card">
+            <div class="activity-icon" aria-hidden="true">📖</div>
+            <h3 class="card-title" data-i18n="dashboard.helpCardTitle">Help Guide</h3>
+            <p data-i18n="dashboard.helpCardDesc">Simple instructions on how to use every part of Arivu.</p>
+            <button type="button" class="btn btn-secondary" data-nav="help" data-i18n="dashboard.helpCardBtn">Read Help Guide</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: LESSON MODULE ==================== -->
+      <section id="view-lesson" class="view-section hidden" aria-labelledby="lesson-title">
+        <div class="view-topbar">
+          <button type="button" class="btn btn-outline" id="btn-lesson-back-home">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="common.returnDashboard">Back to Dashboard</span>
+          </button>
+          <div class="topbar-right-actions">
+            <button type="button" class="btn btn-outline" id="btn-lesson-restart">
+              <span aria-hidden="true">↺</span>
+              <span data-i18n="lesson.restartLesson">Restart Lesson</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-reading-mode" aria-pressed="false">
+              <span aria-hidden="true">🌿</span>
+              <span data-i18n="lesson.readingMode">Calm Reading Mode</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card lesson-header-card">
+          <div class="lesson-meta-row">
+            <span class="badge badge-teal" id="lesson-badge-number">Lesson 1</span>
+            <span class="badge badge-success hidden" id="lesson-badge-completed">✔ <span data-i18n="lesson.completedBadge">Completed</span></span>
+          </div>
+          <h1 id="lesson-title" class="page-title">Lesson Title</h1>
+          <div class="step-progress-wrap">
+            <div class="step-progress-header">
+              <span class="step-indicator-text" id="lesson-step-indicator">Step 1 of 5</span>
+              <div class="step-dots" id="lesson-step-dots" aria-hidden="true"></div>
+            </div>
+            <div class="progress-bar-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="lesson-progress-bar">
+              <div class="progress-bar-fill" id="lesson-progress-fill" style="width: 20%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Body: Instruction & Controls + Interactive Smartphone -->
+        <div class="lesson-workspace">
+          <!-- Left Column: Step Instructions, Voice Guidance, Practice Task -->
+          <div class="card lesson-instruction-card">
+            <div class="instruction-title-row">
+              <h2 id="lesson-step-heading" class="section-title">Step Heading</h2>
+              <button type="button" class="btn btn-secondary btn-compact" id="btn-repeat-instruction" aria-label="Repeat instruction aloud">
+                <span aria-hidden="true">🔊</span>
+                <span data-i18n="speech.repeatInstruction">Repeat Instruction</span>
+              </button>
+            </div>
+            <p id="lesson-step-body" class="lesson-body-text"></p>
+
+            <!-- Voice Guidance Controls -->
+            <div class="speech-panel" role="region" aria-labelledby="speech-panel-heading">
+              <h3 id="speech-panel-heading" class="sub-heading" data-i18n="speech.heading">Listen to Instructions</h3>
+              <div class="speech-buttons">
+                <button type="button" class="btn btn-secondary" id="btn-read-aloud">
+                  <span aria-hidden="true">🔊</span>
+                  <span data-i18n="speech.readAloud">Read Aloud</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="btn-speech-pause" disabled>
+                  <span aria-hidden="true">⏸</span>
+                  <span data-i18n="speech.pause">Pause</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="btn-speech-resume" disabled>
+                  <span aria-hidden="true">▶</span>
+                  <span data-i18n="speech.resume">Resume</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="btn-speech-stop" disabled>
+                  <span aria-hidden="true">⏹</span>
+                  <span data-i18n="speech.stop">Stop</span>
+                </button>
+              </div>
+              <p id="speech-status-msg" class="helper-text" aria-live="polite"></p>
+            </div>
+
+            <!-- Interactive Task Prompt & Live Feedback -->
+            <div class="try-it-panel" role="region" aria-labelledby="try-it-heading">
+              <h3 id="try-it-heading" class="sub-heading">
+                <span aria-hidden="true">✋</span>
+                <span data-i18n="lesson.tryItTitle">Your Practice Task</span>
+              </h3>
+              <p id="lesson-try-it-prompt" class="try-it-text"></p>
+              <button type="button" class="btn btn-primary" id="btn-try-it-focus">
+                <span aria-hidden="true">👆</span>
+                <span data-i18n="lesson.tryItBtn">Point to Where to Tap</span>
+              </button>
+              <div id="lesson-try-it-feedback" class="alert-banner hidden" role="status" aria-live="polite"></div>
+            </div>
+
+            <!-- Step Summary / Tip -->
+            <div class="info-box info-box-calm">
+              <p><strong data-i18n="lesson.writtenAltTitle">Remember:</strong> <span id="lesson-written-alt"></span></p>
+            </div>
+          </div>
+
+          <!-- Right Column: Realistic Interactive Phone Simulation -->
+          <div class="card lesson-phone-card" role="region" aria-labelledby="demo-panel-heading">
+            <h2 id="demo-panel-heading" class="section-title" data-i18n="demo.heading">Interactive Smartphone Screen</h2>
+
+            <div class="demo-controls">
+              <button type="button" class="btn btn-primary" id="btn-demo-show">
+                <span aria-hidden="true">👆</span>
+                <span data-i18n="demo.showMe">Show Where to Tap</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-demo-replay">
+                <span aria-hidden="true">↻</span>
+                <span data-i18n="demo.replay">Repeat Demo</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-demo-pause" disabled>
+                <span aria-hidden="true">⏸</span>
+                <span data-i18n="demo.pause">Pause</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-demo-stop" disabled>
+                <span aria-hidden="true">⏹</span>
+                <span data-i18n="demo.stop">Stop</span>
+              </button>
+            </div>
+
+            <!-- Live Visual Guide Caption -->
+            <div class="demo-caption-box" id="demo-caption-box" aria-live="polite">
+              <span class="demo-caption-badge" data-i18n="demo.guideLabel">Guide</span>
+              <p id="demo-caption-text"></p>
+            </div>
+
+            <!-- Realistic Phone Frame -->
+            <div class="phone-mockup-wrapper">
+              <div class="phone-frame" id="phone-frame">
+                <div class="phone-speaker" aria-hidden="true"></div>
+                <div class="phone-screen phone-screen-real" id="phone-screen-content">
+                  <!-- Dynamically rendered screenshot & interactive overlays per lesson/step -->
+                </div>
+                <div class="phone-nav-bar" aria-hidden="true">
+                  <span>☰</span>
+                  <span>▢</span>
+                  <span>◁</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Navigation Footer -->
+        <div class="card lesson-footer-nav">
+          <button type="button" class="btn btn-outline btn-large" id="btn-lesson-prev">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="lesson.previous">Go Back</span>
+          </button>
+
+          <button type="button" class="btn btn-primary btn-large" id="btn-lesson-next">
+            <span data-i18n="lesson.next">Next Step</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="btn btn-success btn-large hidden" id="btn-lesson-finish">
+            <span aria-hidden="true">✔</span>
+            <span data-i18n="lesson.finish">Complete Lesson</span>
+          </button>
+        </div>
+
+        <!-- Lesson Completion Card & Inter-Lesson Navigation -->
+        <div id="lesson-complete-panel" class="card completion-card hidden" role="status" aria-live="polite">
+          <div class="completion-icon" aria-hidden="true">🎉</div>
+          <h2 class="section-title" data-i18n="lesson.completeTitle">Well Done! Lesson Completed</h2>
+          <p id="lesson-complete-message" class="lead-text"></p>
+          <div class="completion-actions">
+            <button type="button" class="btn btn-outline btn-large hidden" id="btn-complete-prev-lesson">
+              <span aria-hidden="true">←</span>
+              <span id="btn-complete-prev-label" data-i18n="lesson.prevLesson">Previous Lesson</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-large" id="btn-complete-next-lesson">
+              <span id="btn-complete-next-label" data-i18n="lesson.goNextLesson">Next Lesson</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-large" id="btn-complete-repeat-lesson">
+              <span aria-hidden="true">↺</span>
+              <span data-i18n="lesson.repeatLesson">Repeat Lesson</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-large" id="btn-complete-dashboard" data-i18n="common.returnDashboard">Back to Dashboard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: INTERACTIVE QUIZ ==================== -->
+      <section id="view-quiz" class="view-section hidden" aria-labelledby="quiz-heading">
+        <div class="view-topbar">
+          <button type="button" class="btn btn-outline" data-nav="dashboard">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="common.returnHome">Return Home</span>
+          </button>
+        </div>
+
+        <div class="card quiz-card">
+          <h1 id="quiz-heading" class="page-title" data-i18n="quiz.title">Practice Quiz</h1>
+          <p class="lead-text" data-i18n="quiz.subtitle">Answer friendly questions. Take your time — every question explains the answer clearly.</p>
+
+          <div id="quiz-active-area">
+            <div class="quiz-progress-row">
+              <span id="quiz-question-number" class="badge badge-teal">Question 1 of 3</span>
+              <span id="quiz-score-live" class="helper-text"></span>
+            </div>
+
+            <h2 id="quiz-question-text" class="section-title quiz-question"></h2>
+
+            <div id="quiz-options-list" class="quiz-options-list" role="group" aria-labelledby="quiz-question-text"></div>
+
+            <div id="quiz-feedback-box" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+            <div class="quiz-actions-row">
+              <button type="button" class="btn btn-primary btn-large hidden" id="btn-quiz-next">
+                <span id="btn-quiz-next-label">Next Question</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-result-area" class="hidden" role="status" aria-live="polite">
+            <div class="completion-card">
+              <div class="completion-icon" aria-hidden="true">🌟</div>
+              <h2 class="section-title" data-i18n="quiz.finishedTitle">Quiz Complete!</h2>
+              <p id="quiz-final-score-text" class="lead-text"></p>
+              <p id="quiz-final-encouragement" class="helper-text"></p>
+              <div class="completion-actions">
+                <button type="button" class="btn btn-primary btn-large" id="btn-quiz-retry">
+                  <span aria-hidden="true">↻</span>
+                  <span data-i18n="quiz.retry">Retry Quiz</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-large" data-nav="dashboard" data-i18n="common.returnHome">Return Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: SPOT THE SCAM ==================== -->
+      <section id="view-scam" class="view-section hidden" aria-labelledby="scam-heading">
+        <div class="view-topbar">
+          <button type="button" class="btn btn-outline" data-nav="dashboard">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="common.returnHome">Return Home</span>
+          </button>
+        </div>
+
+        <div class="card scam-card">
+          <h1 id="scam-heading" class="page-title" data-i18n="scam.title">Spot the Scam</h1>
+          <p class="lead-text" data-i18n="scam.subtitle">Read each practice message carefully and decide whether it is Safe, Suspicious, or a Scam. Never click unknown links in real life.</p>
+
+          <div id="scam-active-area">
+            <div class="quiz-progress-row">
+              <span id="scam-progress-badge" class="badge badge-teal">Example 1 of 6</span>
+              <span id="scam-score-live" class="helper-text"></span>
+            </div>
+
+            <div class="scam-stage-layout">
+              <div id="scam-screenshot-wrap" class="scam-screenshot-wrap hidden">
+                <img id="scam-screenshot-img" src="" alt="Practice scam message example" class="scam-screenshot-img">
+              </div>
+              <div class="scam-message-box" role="region" aria-labelledby="scam-sender-label">
+                <div class="scam-message-header">
+                  <span id="scam-sender-label" class="scam-sender"></span>
+                  <span class="badge badge-neutral" id="scam-channel-label"></span>
+                </div>
+                <p id="scam-message-text" class="scam-message-body"></p>
+              </div>
+            </div>
+
+            <p class="question-prompt" data-i18n="scam.questionPrompt">How would you classify this message?</p>
+
+            <div class="scam-choice-buttons scam-three-choices">
+              <button type="button" class="btn btn-success-outline btn-large" id="btn-scam-safe">
+                <span aria-hidden="true">✔</span>
+                <span data-i18n="scam.safeBtn">Safe</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-large" id="btn-scam-suspicious-choice">
+                <span aria-hidden="true">⚠</span>
+                <span data-i18n="scam.suspiciousBtn">Suspicious</span>
+              </button>
+              <button type="button" class="btn btn-danger-outline btn-large" id="btn-scam-scam">
+                <span aria-hidden="true">🛑</span>
+                <span data-i18n="scam.scamBtn">A Scam</span>
+              </button>
+            </div>
+
+            <div id="scam-feedback-box" class="scam-feedback-panel hidden" role="status" aria-live="polite">
+              <h2 id="scam-feedback-verdict" class="sub-heading"></h2>
+              <p id="scam-feedback-explanation"></p>
+              <div class="scam-detail-block">
+                <strong data-i18n="scam.warningSignsLabel">What to notice:</strong>
+                <p id="scam-feedback-signs"></p>
+              </div>
+              <div class="scam-detail-block">
+                <strong data-i18n="scam.safeStepLabel">Safe next step:</strong>
+                <p id="scam-feedback-safestep"></p>
+              </div>
+            </div>
+
+            <div class="quiz-actions-row">
+              <button type="button" class="btn btn-primary btn-large hidden" id="btn-scam-next">
+                <span id="btn-scam-next-label">Next Example</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="scam-result-area" class="hidden" role="status" aria-live="polite">
+            <div class="completion-card">
+              <div class="completion-icon" aria-hidden="true">🛡️</div>
+              <h2 class="section-title" data-i18n="scam.finishedTitle">Scam Practice Complete!</h2>
+              <p id="scam-final-score-text" class="lead-text"></p>
+              <p class="helper-text" data-i18n="scam.goldenRule">Remember: Never share an OTP or UPI PIN, and always verify urgent family money requests on their previously saved phone number.</p>
+              <div class="completion-actions">
+                <button type="button" class="btn btn-primary btn-large" id="btn-scam-retry">
+                  <span aria-hidden="true">↻</span>
+                  <span data-i18n="scam.retry">Try Again</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-large" data-nav="dashboard" data-i18n="common.returnHome">Return Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: FEEDBACK PAGE ==================== -->
+      <section id="view-feedback" class="view-section hidden" aria-labelledby="feedback-heading">
+        <div class="view-topbar">
+          <button type="button" class="btn btn-outline" data-nav="dashboard">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="common.returnDashboard">Back to Dashboard</span>
+          </button>
+        </div>
+
+        <div class="feedback-layout">
+          <div class="card feedback-form-card">
+            <h1 id="feedback-heading" class="page-title" data-i18n="feedback.title">Share Your Feedback</h1>
+            <p class="lead-text" data-i18n="feedback.subtitle">Tell us how the lessons felt for you.</p>
+
+            <div class="info-box info-box-calm">
+              <p data-i18n="feedback.localNotice">Your feedback is saved securely to your ARIVU account so coordinators can improve lessons.</p>
+            </div>
+
+            <form id="feedback-form" novalidate>
+              <div class="form-group">
+                <label for="feedback-lesson" class="form-label" data-i18n="feedback.lessonLabel">Which lesson are you commenting on?</label>
+                <select id="feedback-lesson" class="select-input"></select>
+              </div>
+
+              <fieldset class="form-group rating-fieldset">
+                <legend class="form-label" data-i18n="feedback.ratingLabel">How did you find this lesson?</legend>
+                <div class="rating-options" role="radiogroup">
+                  <label class="rating-card">
+                    <input type="radio" name="feedback-rating" value="easy">
+                    <span class="rating-label" data-i18n="feedback.ratingEasy">😊 Easy</span>
+                  </label>
+                  <label class="rating-card">
+                    <input type="radio" name="feedback-rating" value="just_right">
+                    <span class="rating-label" data-i18n="feedback.ratingJustRight">👍 Just Right</span>
+                  </label>
+                  <label class="rating-card">
+                    <input type="radio" name="feedback-rating" value="difficult">
+                    <span class="rating-label" data-i18n="feedback.ratingDifficult">🤔 Difficult</span>
+                  </label>
+                </div>
+                <p id="feedback-rating-error" class="field-error hidden" role="alert"></p>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="feedback-comments" class="form-label" data-i18n="feedback.commentsLabel">Optional Comments</label>
+                <textarea id="feedback-comments" class="textarea-input" rows="4" maxlength="400" data-i18n-placeholder="feedback.commentsPlaceholder" placeholder="Write any suggestion or question here (optional)..."></textarea>
+              </div>
+
+              <div id="feedback-status-msg" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary btn-large" id="btn-submit-feedback">
+                  <span aria-hidden="true">✔</span>
+                  <span data-i18n="feedback.submitBtn">Submit Feedback</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-large" data-nav="dashboard" data-i18n="common.returnDashboard">Back to Dashboard</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card feedback-history-card">
+            <h2 class="section-title" data-i18n="feedback.savedTitle">Your Submitted Feedback</h2>
+            <div id="feedback-list-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 7: HELP PAGE ==================== -->
+      <section id="view-help" class="view-section hidden" aria-labelledby="help-heading">
+        <div class="view-topbar">
+          <button type="button" class="btn btn-outline" data-nav="dashboard" id="btn-help-return-home">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="common.returnHome">Return Home</span>
+          </button>
+        </div>
+
+        <div class="card help-intro-card">
+          <h1 id="help-heading" class="page-title" data-i18n="help.title">How to Use Arivu</h1>
+          <p class="lead-text" data-i18n="help.subtitle">Simple step-by-step instructions to help you feel comfortable using every feature on this website.</p>
+        </div>
+
+        <div class="help-grid" id="help-grid"></div>
+
+        <div class="card help-footer-card">
+          <button type="button" class="btn btn-primary btn-large" data-nav="dashboard" data-i18n="common.returnHome">Return Home</button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 8: ADMIN DASHBOARD ==================== -->
+      <section id="view-admin" class="view-section hidden" aria-labelledby="admin-heading">
+        <div class="card admin-header-card">
+          <div class="admin-header-row">
+            <div>
+              <span class="badge badge-teal" data-i18n="admin.badge">Administrator Portal</span>
+              <h1 id="admin-heading" class="page-title" data-i18n="admin.title">Learner Progress &amp; Platform Analytics</h1>
+              <p class="helper-text" data-i18n="admin.subtitle">Live overview from the ARIVU database showing registered learners and per-lesson completion status.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-admin-refresh">
+              <span aria-hidden="true">↻</span>
+              <span data-i18n="admin.refreshBtn">Refresh Data</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="admin-kpi-grid" id="admin-kpi-grid">
+          <article class="card admin-kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiTotalUsers">Total Registered Learners</span>
+            <strong class="kpi-value" id="kpi-total-users">0</strong>
+          </article>
+          <article class="card admin-kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiCompletedAll">Completed All 6 Lessons</span>
+            <strong class="kpi-value kpi-green" id="kpi-completed-all">0</strong>
+          </article>
+          <article class="card admin-kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiLearning">Currently Learning</span>
+            <strong class="kpi-value kpi-amber" id="kpi-currently-learning">0</strong>
+          </article>
+          <article class="card admin-kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiNotStarted">Not Started Yet</span>
+            <strong class="kpi-value" id="kpi-not-started">0</strong>
+          </article>
+          <article class="card admin-kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiAvgProgress">Overall Completion Avg</span>
+            <strong class="kpi-value kpi-teal" id="kpi-avg-progress">0%</strong>
+          </article>
+        </div>
+
+        <!-- Lesson Completion Chart -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="admin.chartTitle">Overall Completion Statistics by Lesson</h2>
+          <div id="admin-lesson-chart" class="admin-chart-list"></div>
+        </div>
+
+        <!-- Individual User Progress Table -->
+        <div class="card">
+          <div class="admin-table-controls">
+            <h2 class="section-title" data-i18n="admin.tableTitle">Individual Learner Progress</h2>
+            <div class="admin-filters">
+              <input type="search" id="admin-search-input" class="text-input" data-i18n-placeholder="admin.searchPlaceholder" placeholder="Search by name or email...">
+              <select id="admin-status-filter" class="select-input" aria-label="Filter learners by status">
+                <option value="all" data-i18n="admin.filterAll">All Learners</option>
+                <option value="completed" data-i18n="admin.filterCompleted">Completed All (100%)</option>
+                <option value="in_progress" data-i18n="admin.filterLearning">Currently Learning</option>
+                <option value="not_started" data-i18n="admin.filterNotStarted">Not Started</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="admin-loading-banner" class="alert-banner alert-info hidden" data-i18n="common.loading">Loading data...</div>
+          <div id="admin-error-banner" class="alert-banner alert-error hidden" role="alert"></div>
+
+          <div class="table-responsive">
+            <table class="admin-table" aria-describedby="admin-heading">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.colId">ID</th>
+                  <th data-i18n="admin.colName">User Name</th>
+                  <th data-i18n="admin.colEmail">Email</th>
+                  <th data-i18n="admin.colRegDate">Registered</th>
+                  <th data-i18n="admin.colLastLogin">Last Login</th>
+                  <th data-i18n="admin.colL1">Smartphone</th>
+                  <th data-i18n="admin.colL2">Calls</th>
+                  <th data-i18n="admin.colL3">Messages</th>
+                  <th data-i18n="admin.colL4">Internet</th>
+                  <th data-i18n="admin.colL5">UPI</th>
+                  <th data-i18n="admin.colL6">Scams</th>
+                  <th data-i18n="admin.colProgress">Progress</th>
+                  <th data-i18n="admin.colLastActivity">Last Activity</th>
+                  <th data-i18n="admin.colDetails">Details</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+          <p id="admin-empty-users" class="helper-text hidden" data-i18n="admin.emptyUsers">No learners match your search or filter yet.</p>
+        </div>
+
+        <!-- Admin User Detail Drawer / Modal -->
+        <div id="admin-user-detail-card" class="card hidden" role="region" aria-labelledby="admin-detail-heading">
+          <div class="admin-header-row">
+            <h2 id="admin-detail-heading" class="section-title">Learner Details</h2>
+            <button type="button" class="btn btn-outline btn-compact" id="btn-admin-close-detail" data-i18n="admin.closeDetail">Close</button>
+          </div>
+          <div id="admin-user-detail-body"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Consistent Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <h2 class="footer-heading" data-i18n="footer.aboutTitle">About ARIVU</h2>
+        <p data-i18n="footer.aboutBody">ARIVU – Digital Confidence for Every Generation is an elderly-friendly digital literacy platform built to help senior citizens use smartphones, Chrome, messages, and UPI safely and independently.</p>
+      </div>
+      <div class="footer-storage">
+        <h2 class="footer-heading" data-i18n="footer.storageTitle">Privacy &amp; Practice Safety</h2>
+        <p data-i18n="footer.storageBody">Your learning progress is saved securely to your ARIVU account. Passwords are encrypted, and ARIVU never requests real UPI PINs, OTPs, or banking credentials.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
